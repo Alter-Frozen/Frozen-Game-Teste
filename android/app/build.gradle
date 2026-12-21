@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+def siteUrl = project.findProperty('siteUrl') ?: 'https://example.github.io/projeto-frozen/'
+def vCode = (project.findProperty('versionCode') ?: '1') as Integer
+android {
+    namespace 'com.frozen.projeto'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.frozen.projeto'
+        minSdk 24
+        targetSdk 34
+        versionCode vCode
+        versionName "0.1." + vCode
+        buildConfigField 'String', 'SITE_URL', '"' + siteUrl + '"'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        // chave fixa do app de teste: todo APK novo instala por cima do anterior (o save continua)
+        teste { storeFile file('teste.keystore'); storePassword 'frozen123'; keyAlias 'frozen'; keyPassword 'frozen123' }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.teste } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
