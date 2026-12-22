@@ -1,5 +1,5 @@
 // Projeto Frozen — guarda o jogo no aparelho (funciona sem internet) e pega a versão nova sempre que tiver internet
-const V = 'frozen-20261222-080138';
+const V = 'frozen-20261222-112950';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icone_192.png', './icone_512.png'];
 const ESPERA = 7000;   // internet muito ruim: depois disso abre a versão guardada (a nova termina de baixar por trás e entra na próxima vez)
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
