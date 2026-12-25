@@ -1,6 +1,6 @@
 // Projeto Frozen — guarda o jogo no aparelho (funciona sem internet) e pega a versão nova assim que ela sai
 // (24/12) O jogo cresceu. Antes ele era baixado inteiro toda vez que abria; agora só pergunta o número da versão (versao.txt): se não mudou, abre na hora o que já está guardado.
-const VERSAO = '20261224-201008', V = 'frozen-' + VERSAO, PAGINA = './index.html', RESTO = ['./manifest.webmanifest', './icone_192.png', './icone_512.png'];
+const VERSAO = '20261225-111701', V = 'frozen-' + VERSAO, PAGINA = './index.html', RESTO = ['./manifest.webmanifest', './icone_192.png', './icone_512.png'];
 const CONFERE = 3000;    // quanto espera a resposta de "tem versão nova?" antes de abrir a guardada
 const ESPERA = 12000;    // saiu versão nova e a internet está ruim: depois disso abre a guardada (a nova termina de baixar por trás e entra na próxima vez)
 async function pega(v) {   // a página da versão v: a que já está guardada, ou baixa inteira, confere se é ela mesmo e guarda
